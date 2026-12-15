@@ -39,7 +39,7 @@ export default function MenuUsuario( { usuario }: { usuario: UserData }) {
 
   const handleGoToStatsPage = () => {
     setVisible(false);
-    router.push('/stats')
+    router.push('/estadisticas')
   }
 
   return (

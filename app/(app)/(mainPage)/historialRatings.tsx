@@ -2,8 +2,8 @@ import { View, Text, StyleSheet, SectionList, Pressable } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import LoaderBall from '@/components/animations/animacionCarga';
 import {
-  useUserRatings, promedio, UserRating, USANDO_DATOS_DE_EJEMPLO,
-} from '@/apiConnections/userRatings';
+  useUserRatings, promedio } from '@/apiConnections/userRatings';
+import { UserRating } from '../../../apiConnections/types';
 
 export default function HistorialRatingsScreen() {
   const router = useRouter();
@@ -29,9 +29,6 @@ export default function HistorialRatingsScreen() {
         contentContainerStyle={s.content}
         refreshing={false}
         onRefresh={recargar}
-        ListHeaderComponent={
-          USANDO_DATOS_DE_EJEMPLO ? <Text style={s.aviso}>Datos de ejemplo</Text> : null
-        }
         ListEmptyComponent={
           <Text style={s.muted}>
             {error ? `${error}. Deslizá hacia abajo para reintentar.` : 'Todavía no hay calificaciones.'}
@@ -55,7 +52,6 @@ export default function HistorialRatingsScreen() {
         renderItem={({ item }) => (
           <Pressable
             style={({ pressed }) => [s.fila, pressed && { opacity: 0.7 }]}
-            disabled={USANDO_DATOS_DE_EJEMPLO}
             onPress={() => router.push({
               pathname: '/ratingJugador',
               params: { id: item.playerId, nombre: item.playerName, equipoNombre: item.playerTeam },

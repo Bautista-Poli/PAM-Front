@@ -90,3 +90,16 @@ export interface MatchRating {
   assists?: number;
   minutesPlayed?: number;
 }
+
+export interface UserRating {
+  id: number;
+  matchId: number;
+  date: string;
+  homeTeam: string;
+  awayTeam: string;
+  competition: string;
+  playerId: number;
+  playerName: string;
+  playerTeam: string;
+  rating: number;
+}

@@ -1,62 +1,40 @@
+import { API_BASE, handleResponse } from './config';
 import { useCallback, useState } from 'react';
+import { useAuth } from '@/auth/authContext';
 import { useFocusEffect } from 'expo-router';
+import { UserRating } from './types';
 
-// TODO: poné en false cuando conectes tu backend en getUserRatings()
-export const USANDO_DATOS_DE_EJEMPLO = true;
 
-// Una fila por cada calificación que hizo el usuario
-export interface UserRating {
-  id: number;
-  matchId: number;
-  date: string; // ISO con hora
-  homeTeam: string;
-  awayTeam: string;
-  competition: string;
-  playerId: number;
-  playerName: string;
-  playerTeam: string;
-  rating: number; // 0 a 5
+export async function getUserRatings(userId: number): Promise<UserRating[]> {
+  const res = await fetch(`${API_BASE}/user-stats?userId=${userId}`);
+  return handleResponse(res, 'Error al obtener los estadisticas de ratings del usuario');
 }
 
-const fila = (
-  id: number, matchId: number, date: string, homeTeam: string, awayTeam: string,
-  competition: string, playerName: string, playerTeam: string, rating: number,
-): UserRating => ({ id, matchId, date, homeTeam, awayTeam, competition, playerId: id, playerName, playerTeam, rating });
 
-const EJEMPLO: UserRating[] = [
-  fila(1, 10, '2026-12-12T21:00:00Z', 'Equipo A', 'Equipo B', 'Liga de ejemplo', 'Jugador 1', 'Equipo A', 4.5),
-  fila(2, 10, '2026-12-12T21:00:00Z', 'Equipo A', 'Equipo B', 'Liga de ejemplo', 'Jugador 2', 'Equipo B', 3),
-  fila(3, 11, '2026-12-06T19:00:00Z', 'Equipo C', 'Equipo A', 'Liga de ejemplo', 'Jugador 1', 'Equipo A', 2.5),
-];
 
-export async function getUserRatings(): Promise<UserRating[]> {
-  if (USANDO_DATOS_DE_EJEMPLO) return EJEMPLO;
-  // Reemplazá esto por la llamada a tu API, con el mismo cliente y auth que getMatches.
-  // Tiene que devolver las calificaciones del usuario logueado como UserRating[].
-  throw new Error('Falta conectar getUserRatings con el backend');
-}
-
-// Recarga cada vez que se vuelve a la pantalla
 export function useUserRatings() {
+  const { user } = useAuth();
+  const userId = user?.id;
   const [ratings, setRatings] = useState<UserRating[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const recargar = useCallback(async () => {
+    if (!userId) return;
     try {
       setError(null);
-      setRatings(await getUserRatings());
+      setRatings(await getUserRatings(userId));
     } catch (e: any) {
       setError(e.message ?? 'No se pudieron cargar tus calificaciones');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [userId]);
 
   useFocusEffect(useCallback(() => { recargar(); }, [recargar]));
 
   return { ratings, loading, error, recargar };
-}
+  }
 
 export const promedio = (rs: UserRating[]) =>
   rs.length ? rs.reduce((s, r) => s + r.rating, 0) / rs.length : 0;

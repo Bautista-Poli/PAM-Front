@@ -2,8 +2,7 @@ import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import LoaderBall from '@/components/animations/animacionCarga';
 import {
-  useUserRatings, promedio, colorRating, equiposMasEvaluados, USANDO_DATOS_DE_EJEMPLO,
-} from '@/apiConnections/userRatings';
+  useUserRatings, promedio, colorRating, equiposMasEvaluados } from '@/apiConnections/userRatings';
 
 export default function EstadisticasScreen() {
   const router = useRouter();
@@ -18,7 +17,6 @@ export default function EstadisticasScreen() {
   return (
     <ScrollView style={s.container} contentContainerStyle={s.content}>
       <Stack.Screen options={{ title: 'Mis estadísticas', headerShown: true }} />
-      {USANDO_DATOS_DE_EJEMPLO && <Text style={s.aviso}>Datos de ejemplo</Text>}
 
       {error ? (
         <Pressable onPress={recargar}>
@@ -81,7 +79,7 @@ const s = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 10 },
   filaTexto: { flex: 1, gap: 4 },
   equipo: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  barraFondo: { height: 6, borderRadius: 3, backgroundColor: '#12263A' },
+  barraFondo: { height: 6, borderRadius: 3, backgroundColor: '#112336' },
   barra: { height: 6, borderRadius: 3, backgroundColor: '#A9D6E5' },
   nota: { fontSize: 22, fontWeight: '800' },
   boton: { backgroundColor: '#1E6091', borderRadius: 14, paddingVertical: 14, marginTop: 12 },
