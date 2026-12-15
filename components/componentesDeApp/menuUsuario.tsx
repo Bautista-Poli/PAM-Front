@@ -37,6 +37,11 @@ export default function MenuUsuario( { usuario }: { usuario: UserData }) {
     router.push('/perfil');
   }
 
+  const handleGoToStatsPage = () => {
+    setVisible(false);
+    router.push('/stats')
+  }
+
   return (
     <View style={styles.wrap}>
       
@@ -77,7 +82,11 @@ export default function MenuUsuario( { usuario }: { usuario: UserData }) {
 
                 
                 <Pressable onPress={handleGoToTeam} style={styles.menuItem}>
-                  <Text style={styles.menuItemTxt}>Ver mi equipo</Text>
+                  <Text style={styles.menuItemTxt}>Mi equipo</Text>
+                </Pressable>
+
+                <Pressable onPress={handleGoToStatsPage} style={styles.menuItem}>
+                  <Text style={styles.menuItemTxt}>Mis estadísticas</Text>
                 </Pressable>
 
                 <Pressable onPress={handleGoToEditProfile} style={styles.menuItem}>
